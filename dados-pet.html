@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="global.css">
     <link rel="stylesheet" href="dados-pet.css">
     <link rel="icon" href="imagem (1).png">
+    <script src="demo.js" defer></script>
 </head>
 <body>
 
@@ -69,7 +70,7 @@
                 </section>
 
                 <article class="pet-selecionado">
-                    <img src="" alt="Foto do pet Simba" class="pet-foto">
+                    <img src="animal.jpg" alt="Imagem ilustrativa de um animal" class="pet-foto">
                     <div class="pet-info">
                         <strong>Simba</strong>
                         <span>Gato</span>
@@ -79,7 +80,7 @@
                 <section class="secao-dados">
                     <h2>Dados do pet</h2>
 
-                    <form action="pets" class="form-grid">
+                    <form class="form-grid">
                         <div class="campo-grupo">
                             <label for="rga">RGA:</label>
                             <input
@@ -173,7 +174,7 @@
                 </section>
 
                 <section class="formulario">
-                    <form action="processar-cadastro.php" method="POST" enctype="multipart/form-data">
+                    <form data-demo-form enctype="multipart/form-data">
                         <label for="documentos">Carteira de vacinação do animal (PDF, JPG, PNG):</label>
                         <input type="file" id="documentos" name="documentos[]" accept=".pdf, .jpg, .jpeg, .png" multiple required>
 
