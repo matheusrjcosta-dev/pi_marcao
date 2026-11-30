@@ -1,35 +1,20 @@
-<!-- ==============================================================================
-    pagina de login do sistema veterinário
-================================================================================ -->
-<!DOCTYPE html> <!-- define o tipo de documento como HTML5 -->
-<html lang="pt-br"> <!-- define o idioma como português do Brasil -->
-
-<!-- ==============================================================================
-       configurações da página do documento
-    ================================================================================ -->
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8"> <!-- define a codificação de caracteres como UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- estabelece o tamanho da viewport(tamanho da tela) -->
-    <meta name="description" content="pagina de cadastro de pet do sistema."> <!-- descreve o conteúdo da página -->
-    <meta name="keywords" content="metategs, SEO, acessibilidade, mecanismos de busca, html"> <!-- garante o contúdo da página -->
-    <meta name="author" content="Matheus-Rodrigues"> <!-- adiciona o autor da página -->
-    <meta name="language" content="pt-br"> <!-- define o idioma da página -->
-    
-    <title>Cadastrar Pet</title> <!-- define o título da página -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> <!-- link para o arquivo CSS do Font Awesome -->
-    <link rel="stylesheet" href="/css/cadastrar-pet.css"> <!-- link para o arquivo CSS -->
-    <link rel="icon" href="/imagens/icone.png" type="image/x-icon"> <!-- adiciona o ícone do sistema -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Pet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/cadastrar-pet.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="icon" href="/imagens/icone.png (1).png">
 </head>
-
-<!-- ==============================================================================
-    Corpo do Documento
-================================================================================ -->
 <body>
     <header>
         <button
             type="button"
             class="btn-voltar"
-            onclick="window.history.length > 1 ? history.back() : window.location.href='/paginas/dados-pet.html'"
+            onclick="window.history.length > 1 ? history.back() : window.location.href='dados-pet.html'"
             title="Voltar"
             aria-label="Voltar"
         >
@@ -46,9 +31,9 @@
 
             <nav>
                 <ul>
-                    <li><a href="/paginas/inicio.html">Início <span class="seta">&rsaquo;</span></a></li>
+                    <li><a href="/paginas/inicio.html">Início</a></li>
                     <li><a href="/paginas/agendamento.html">Agendamento</a></li>
-                    <li class="ativo"><a href="/paginas/dados-pet.html">Pet</a></li>
+                    <li class="ativo"><a href="/paginas/dados-pet.html">Pets</a></li>
                     <li><a href="/paginas/prontuario.html">Prontuários</a></li>
                     <li><a href="/paginas/historico.html">Histórico</a></li>
                     <li><a href="/paginas/controle-vacina.html">Controle de vacina</a></li>
@@ -75,8 +60,10 @@
                 <label for="nome">Nome do Pet:</label>
                 <input type="text" id="nome" name="nome" placeholder="Ex: Beto" required>
 
-                <label for="rga">RGA:</label>
-                <input type="text" id="rga" name="rga" placeholder="Ex: 123456789" required>
+                <label for="rga">RGA (até 9 dígitos)</label>
+                <input type="text" id="rga" name="rga" inputmode="numeric" maxlength="9" pattern="[0-9]*"
+                    placeholder="Ex: 123456789" required
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')">
 
                 <label for="especie">Espécie:</label>
                 <input type="text" id="especie" name="especie" placeholder="Ex: Cachorro" required>
@@ -88,7 +75,7 @@
                 <input type="file" id="documentos" name="documentos[]" accept=".pdf, .jpg, .jpeg, .png" multiple required>
 
                 <label for="pet-foto">Foto do Pet (JPG, PNG):</label>
-                <input type="image" id="pet-foto" name="pet-foto" accept=".jpg, .jpeg, .png" required>
+                <input type="file" id="pet-foto" name="pet-foto" accept=".jpg, .jpeg, .png" required>
 
                 <div class="botoes-form">
                     <button type="button" class="btn-cancelar" onclick="window.location.href='dados-pet.html'">
